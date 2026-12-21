@@ -41,7 +41,24 @@ void my_str_copy(char *src, size_t src_len, char *dest, size_t dest_len) {
 
   dest[len] = '\0';
 }
+void my_str_copy_correct(const char *src, size_t src_len,
+                 char *dest, size_t dest_len) {
 
+    if (!src || !dest || src_len == 0 || dest_len == 0)
+        return;
+
+    size_t len = 0;
+
+    while (len < src_len &&
+           len < dest_len - 1 &&
+           src[len] != '\0') {
+
+        dest[len] = src[len];
+        len++;
+    }
+
+    dest[len] = '\0';
+}
 int main(void) {
   char buffer[15] = {'H', 'e', 'l', 'l', 'o', 'o'};
   char buffer_str[] = "Hello"; // => H E L L O \0
